@@ -51,20 +51,28 @@ fn highest_api_version<'a>(manifests: impl IntoIterator<Item = &'a str>) -> Opti
 
 impl SystemDiagnostics {
     pub fn get_diagnostics() -> Diagnostics {
-        let sys = System::new_with_specifics(
+        let (ram_total, cpu_count, cpu_model) = match System::new_with_specifics(
             RefreshKind::nothing()
                 .with_memory(MemoryRefreshKind::nothing().with_ram())
                 .with_cpu(CpuRefreshKind::nothing()),
-        );
-
-        let ram_total = (sys.total_memory() / 1024 / 1024) as i64;
-        let cpu_count = sys.cpus().len() as i64;
-        let cpu_model = sys
-            .cpus()
-            .first()
-            .map(|c| c.brand().to_string())
-            .unwrap_or_else(|| "Unknown".to_string());
-        let kernel_version = System::kernel_version().unwrap_or_else(|| "Unknown".to_string());
+        ) {
+            Ok(sys) => (
+                (sys.total_memory() / 1024 / 1024) as i64,
+                sys.cpus().len() as i64,
+                sys.cpus()
+                    .first()
+                    .map(|c| c.brand().to_string())
+                    .unwrap_or_else(|| "Unknown".to_string()),
+            ),
+            Err(e) => {
+                log::warn!("sysinfo initialization failed: {}", e);
+                (0, 0, "Unknown".to_string())
+            }
+        };
+        let kernel_version = System::kernel_version().unwrap_or_else(|e| {
+            log::warn!("sysinfo kernel_version lookup failed: {}", e);
+            "Unknown".to_string()
+        });
 
         let vulkan_supported = has_library("libvulkan.so.1");
         let vulkan_version = if vulkan_supported {
