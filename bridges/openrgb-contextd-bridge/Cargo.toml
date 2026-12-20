@@ -1,6 +1,6 @@
 [package]
 name = "openrgb-contextd-bridge"
-version = "0.10.0"
+version.workspace = true
 edition = "2024"
 authors = ["Shane Fagan <shane@performativenonsense.com>"]
 license = "MIT"

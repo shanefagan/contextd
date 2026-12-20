@@ -1,6 +1,6 @@
 [package]
 name = "contextd-focus"
-version = "0.10.0"
+version.workspace = true
 edition = "2024"
 license = "MIT"
 description = "Session helper that tells contextd which process owns the focused window"
