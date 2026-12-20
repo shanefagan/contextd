@@ -11,9 +11,12 @@ exclude = [
     "build/**",
 ]
 
+[workspace.package]
+version = "0.10.0"
+
 [package]
 name = "contextd"
-version = "0.10.0"
+version.workspace = true
 edition = "2024"
 authors = ["Shane Fagan <shane@performativenonsense.com>"]
 homepage = "https://github.com/shanefagan/contextd"

@@ -93,6 +93,11 @@ jobs:
       run: |
         if [[ $GITHUB_REF == refs/tags/* ]]; then
           VERSION=${GITHUB_REF#refs/tags/}
+          CARGO_VER=$(sed -n '/^\[workspace\.package\]/,/^\[/{s/^version = "\(.*\)"/\1/p;}' Cargo.toml | head -n1)
+          if [[ "$VERSION" != "v${CARGO_VER}" ]]; then
+            echo "tag $VERSION does not match Cargo.toml version $CARGO_VER" >&2
+            exit 1
+          fi
         else
           VERSION="0.0.0-dev"
         fi
