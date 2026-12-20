@@ -61,7 +61,10 @@ fi
 /usr/lib/sysusers.d/contextd.conf
 
 %changelog
-* Tue Nov 17 2026 Shane Fagan <shane@performativenonsense.com> - 0.10.0-1
-- Socket activation, rgb control group, OpenRGB bridge packaged
+* Sun Dec 20 2026 Shane Fagan <shane@performativenonsense.com> - 0.10.0-1
+- Code review hardening, socket activation, rgb control group, OpenRGB bridge packaged
+- Handle Result returns from sysinfo 0.40 in system diagnostics
+- Update dependencies and fix RustSec advisories (serde_json 1.0.157, rustix 1.1.6, yanked pin-project-lite/serde, rusqlite 0.44)
+- Harmonise justfile, community docs, and CI workflow (ci.yml on ubuntu-24.04)
 * Mon Apr 13 2026 Shane Fagan <shane@performativenonsense.com> - 0.1.0-1
 - Initial production packaging with /opt based portable infrastructure
